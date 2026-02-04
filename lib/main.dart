@@ -94,6 +94,8 @@ class _PortfolioHomeState extends State<PortfolioHome> {
                     _buildProjectsSection(),
                     _buildEducationSection(),
                     _buildContactSection(),
+
+                    _buildProjectImages(),
                     _buildFooter(),
                   ],
                 ),
@@ -996,4 +998,54 @@ Accessibility: Providing a convenient and efficient way for members to access se
       ),
     );
   }
+  
+ Widget _buildProjectImages() {
+
+  return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 60),
+      color: const Color(0xFF0F172A).withOpacity(0.5),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1200),
+        child: Column(
+          children: [
+            const Text(
+              'Project Screenshots',
+              style: TextStyle(
+                fontSize: 36,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 48),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                int crossAxisCount = constraints.maxWidth > 900 ? 3 : (constraints.maxWidth > 600 ? 2 : 1);
+                return GridView.count(
+                  crossAxisCount: crossAxisCount,
+                  crossAxisSpacing: 16,
+                  mainAxisSpacing: 16,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    Image.asset('images/Login_page.png'),
+                    Image.asset('images/drawer.png'),            
+                    Image.asset('images/survey_dashboard.png'),
+                    Image.asset('images/survey_screen.png'),
+                    Image.asset('images/business_videos.png'),
+                    Image.asset('images/kyc_screen.png'),
+                    Image.asset('images/business_related.png'),
+                    Image.asset('images/enquiry_screen.png'),
+                    Image.asset('images/aggregator_screen.png'),
+                    Image.asset('images/confidential.png'),
+                    Image.asset('images/bankAccount.png'),
+
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+ }
 }
